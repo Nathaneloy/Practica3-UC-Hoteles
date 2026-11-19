@@ -14,18 +14,18 @@ import lombok.NoArgsConstructor;
 @SuppressWarnings("serial")
 @NoArgsConstructor 
 @Entity
-@Table(name = "DatosPago")
+@Table(name = "DatosPagos")
 public class DatosPago implements Serializable {
     @Id 
     @GeneratedValue 
     private int id;
-    @Column(nullable = false)
+    @Column(name ="numTarje",nullable = false)
     private String numTarjeta;
     @Column(nullable = false)
     private char[] cvc = new char[3];
-    @Column(nullable = false)
+    @Column(name ="mesCadu", nullable = false)
     private int mesCaducidad;
-    @Column(nullable = false)
+    @Column(name ="anhoCadu", nullable = false)
     private int anhoCaducidad;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

@@ -1,7 +1,6 @@
 package es.unican.ps.domain;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,14 +19,14 @@ import lombok.NoArgsConstructor;
 @SuppressWarnings("serial")
 @NoArgsConstructor 
 @Entity
-@Table(name = "Hotel")
+@Table(name = "Hoteles")
 public class Hotel implements Serializable{
 
     @Column(nullable = false, unique = true)
     private String nombre;
-    @Column(nullable = false)
+    @Column(name ="direccio", nullable = false)
     private String direccion;
-    @Column(nullable = false)
+    @Column(name ="localida", nullable = false)
     private String localidad;
     @Id 
     @GeneratedValue 
@@ -36,7 +35,7 @@ public class Hotel implements Serializable{
     @JoinColumn(name="Hotel_FK")
     private Map<TipoHabitacion, Habitacion> habitaciones;
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name ="categori", nullable = false)
     private Categoria categoria;
 
     @OneToMany 

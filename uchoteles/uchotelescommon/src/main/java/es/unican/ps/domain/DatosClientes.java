@@ -17,8 +17,9 @@ public class DatosClientes implements Serializable {
     private String dni;
     @Column(nullable = false)
     private String nombre;
-    @Column(nullable = false)
+    @Column(name ="primApel", nullable = false)
     private String primerApellido; 
+    @Column(name ="seguApel")
     private String segundoApellido; 
     @Column(nullable = false)
     private String email;

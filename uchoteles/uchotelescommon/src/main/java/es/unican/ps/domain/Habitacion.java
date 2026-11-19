@@ -6,17 +6,22 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 
 @SuppressWarnings("serial")
 @NoArgsConstructor 
 @Entity
-@Table(name = "Habitacion")
+@Table(name = "Habitaciones")
 public class Habitacion implements Serializable {
-    @Column(nullable = false)
+    @Id 
+    @GeneratedValue 
+    private int id;
+    @Column(name ="disponib",nullable = false)
     private int disponibles;
-    @Column(nullable = false)
+    @Column(name ="preciNoc", nullable = false)
     private double precioPorNoche;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

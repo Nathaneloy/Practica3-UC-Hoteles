@@ -11,24 +11,29 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 
 @SuppressWarnings("serial")
 @NoArgsConstructor 
 @Entity
-@Table(name = "Reserva")
+@Table(name = "Reservas")
 public class Reserva implements Serializable {
     @Id 
     @GeneratedValue 
     private int id;
-    @Column(nullable = false)
+    @Column(name ="fechEntr", nullable = false)
     private LocalDate fechaEntrada;
-    @Column(nullable = false)
+    @Column(name ="fechSali", nullable = false)
     private LocalDate fechaSalida;
-    @Column(nullable = false)
+    @Column(name ="bloquead", nullable = false)
     private Boolean bloqueada;
+    @OneToOne 
+    @JoinColumn(name ="DatosPago_FK")
     private DatosPago datos;
+    @OneToOne 
+    @JoinColumn(name ="DatosClientes_FK")
     private DatosClientes clientes;
     @OneToMany 
     @JoinColumn(name="Reserva_FK")

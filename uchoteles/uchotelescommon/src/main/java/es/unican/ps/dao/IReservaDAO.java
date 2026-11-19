@@ -9,9 +9,9 @@ public interface IReservaDAO {
 
     public Reserva reserva(int id);
 
-    public Reserva creaReserva(Reserva h);
+    public Reserva creaReserva(Reserva r);
 
     public Reserva eliminaReserva(int id);
 
-    public Reserva actulizaReserva(Reserva h);
+    public Reserva actulizaReserva(Reserva r);
 }
