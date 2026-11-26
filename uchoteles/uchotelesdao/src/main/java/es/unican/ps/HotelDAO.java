@@ -36,7 +36,7 @@ public class HotelDAO implements IHotelDAOLocal, IHotelDAORemote {
     @Override
     public Hotel eliminaHotel(int id) {
         Hotel h = em.find(Hotel.class, id); 
-       em.remove(h);
+        em.remove(h);
 
         return h;
 

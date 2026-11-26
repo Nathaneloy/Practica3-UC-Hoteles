@@ -54,4 +54,36 @@ public class Habitacion implements Serializable {
         this.tipo = tipo;
     }
 
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + disponibles;
+        long temp;
+        temp = Double.doubleToLongBits(precioPorNoche);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        result = prime * result + ((tipo == null) ? 0 : tipo.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Habitacion other = (Habitacion) obj;
+        if (disponibles != other.disponibles)
+            return false;
+        if (Double.doubleToLongBits(precioPorNoche) != Double.doubleToLongBits(other.precioPorNoche))
+            return false;
+        if (tipo != other.tipo)
+            return false;
+        return true;
+    }
+
+    
+
 }

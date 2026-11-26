@@ -1230,7 +1230,7 @@
 											"font": "Arial;13;0",
 											"left": -107,
 											"top": -179,
-											"width": 742.02197265625,
+											"width": 790.20068359375,
 											"height": 13,
 											"text": "+consultarDisponibilidad(nombreHotel: String, fechaEntrada: LocalDate, fechaSalida: LocalDate): Habitacion[*]",
 											"horizontalAlignment": 0
@@ -1247,9 +1247,9 @@
 											"font": "Arial;13;0",
 											"left": -107,
 											"top": -164,
-											"width": 742.02197265625,
+											"width": 790.20068359375,
 											"height": 13,
-											"text": "+bloquearReserva(reserva: Reserva): Boolean",
+											"text": "+bloquearReserva(nombreHotel: String, fechaEntrada: LocalDate, fechaSalida: LocalDate, cantidadHabitaciones: Habitacion[*]): Reserva",
 											"horizontalAlignment": 0
 										},
 										{
@@ -1264,7 +1264,7 @@
 											"font": "Arial;13;0",
 											"left": -107,
 											"top": -149,
-											"width": 742.02197265625,
+											"width": 790.20068359375,
 											"height": 13,
 											"text": "+confirmarReserva(reserva: Reserva, cliente: DatosCliente, pago: DatosPago): int",
 											"horizontalAlignment": 0
@@ -1281,7 +1281,7 @@
 											"font": "Arial;13;0",
 											"left": -107,
 											"top": -134,
-											"width": 742.02197265625,
+											"width": 790.20068359375,
 											"height": 13,
 											"text": "+cancelarReserva(idReserva: int): Reserva",
 											"horizontalAlignment": 0
@@ -1291,7 +1291,7 @@
 									"font": "Arial;13;0",
 									"left": -112,
 									"top": -184,
-									"width": 752.02197265625,
+									"width": 800.20068359375,
 									"height": 68
 								},
 								{
@@ -4357,7 +4357,7 @@
 											"font": "Arial;13;0",
 											"left": 5,
 											"top": 453,
-											"width": 718.02197265625,
+											"width": 766.20068359375,
 											"height": 13,
 											"text": "«interface»"
 										},
@@ -4370,7 +4370,7 @@
 											"font": "Arial;13;1",
 											"left": 5,
 											"top": 468,
-											"width": 718.02197265625,
+											"width": 766.20068359375,
 											"height": 13,
 											"text": "IGestionarReservas"
 										},
@@ -4404,7 +4404,7 @@
 									],
 									"font": "Arial;13;0",
 									"top": 448,
-									"width": 728.02197265625,
+									"width": 776.20068359375,
 									"height": 38,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGhT9Zk0dx8LHs="
@@ -4457,7 +4457,7 @@
 											"font": "Arial;13;0",
 											"left": 5,
 											"top": 491,
-											"width": 743.02197265625,
+											"width": 791.20068359375,
 											"height": 13,
 											"text": "+consultarDisponibilidad(nombreHotel: String, fechaEntrada: LocalDate, fechaSalida: LocalDate): Habitacion[*]",
 											"horizontalAlignment": 0
@@ -4474,9 +4474,9 @@
 											"font": "Arial;13;0",
 											"left": 5,
 											"top": 506,
-											"width": 743.02197265625,
+											"width": 791.20068359375,
 											"height": 13,
-											"text": "+bloquearReserva(reserva: Reserva): Boolean",
+											"text": "+bloquearReserva(nombreHotel: String, fechaEntrada: LocalDate, fechaSalida: LocalDate, cantidadHabitaciones: Habitacion[*]): Reserva",
 											"horizontalAlignment": 0
 										},
 										{
@@ -4491,7 +4491,7 @@
 											"font": "Arial;13;0",
 											"left": 5,
 											"top": 521,
-											"width": 743.02197265625,
+											"width": 791.20068359375,
 											"height": 13,
 											"text": "+confirmarReserva(reserva: Reserva, cliente: DatosCliente, pago: DatosPago): int",
 											"horizontalAlignment": 0
@@ -4508,7 +4508,7 @@
 											"font": "Arial;13;0",
 											"left": 5,
 											"top": 536,
-											"width": 743.02197265625,
+											"width": 791.20068359375,
 											"height": 13,
 											"text": "+cancelarReserva(idReserva: int): Reserva",
 											"horizontalAlignment": 0
@@ -4516,7 +4516,7 @@
 									],
 									"font": "Arial;13;0",
 									"top": 486,
-									"width": 753.02197265625,
+									"width": 801.20068359375,
 									"height": 68
 								},
 								{
@@ -4555,7 +4555,7 @@
 							"font": "Arial;13;0",
 							"containerChangeable": true,
 							"top": 448,
-							"width": 752.02197265625,
+							"width": 800.20068359375,
 							"height": 106,
 							"stereotypeDisplay": "decoration-label",
 							"nameCompartment": {
@@ -5094,10 +5094,8 @@
 									"_parent": {
 										"$ref": "AAAAAAGhT9kB4tzkXxQ="
 									},
-									"name": "reserva",
-									"type": {
-										"$ref": "AAAAAAGhUFIkTN6FB9M="
-									}
+									"name": "nombreHotel",
+									"type": "String"
 								},
 								{
 									"_type": "UMLParameter",
@@ -5105,8 +5103,40 @@
 									"_parent": {
 										"$ref": "AAAAAAGhT9kB4tzkXxQ="
 									},
-									"type": "Boolean",
+									"type": {
+										"$ref": "AAAAAAGhUFIkTN6FB9M="
+									},
 									"direction": "return"
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGiGJ5mxJnI03Q=",
+									"_parent": {
+										"$ref": "AAAAAAGhT9kB4tzkXxQ="
+									},
+									"name": "fechaEntrada",
+									"type": "LocalDate"
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGiGJ5mxpnJK1Y=",
+									"_parent": {
+										"$ref": "AAAAAAGhT9kB4tzkXxQ="
+									},
+									"name": "fechaSalida",
+									"type": "LocalDate"
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGiGLpTIpqPiPk=",
+									"_parent": {
+										"$ref": "AAAAAAGhT9kB4tzkXxQ="
+									},
+									"name": "cantidadHabitaciones",
+									"type": {
+										"$ref": "AAAAAAGhUFJV+96vX3U="
+									},
+									"multiplicity": "*"
 								}
 							]
 						},

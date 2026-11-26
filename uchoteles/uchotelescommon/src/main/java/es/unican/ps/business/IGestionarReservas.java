@@ -1,7 +1,7 @@
 package es.unican.ps.business;
 
 import java.time.LocalDate;
-import java.util.List;
+import java.util.Map;
 
 import es.unican.ps.domain.DatosClientes;
 import es.unican.ps.domain.DatosPago;
@@ -10,9 +10,9 @@ import es.unican.ps.domain.Reserva;
 
 public interface IGestionarReservas {
 
-    public List<Habitacion> consultarDisponibilidad(String nombreHotel, LocalDate fechaEntrada, LocalDate fechaSalida);
+    public Map<Habitacion, Integer> consultarDisponibilidad(String nombreHotel, LocalDate fechaEntrada, LocalDate fechaSalida);
 
-    public Boolean bloquearReserva(Reserva reserva);
+    public Reserva bloquearReserva(String nombreHotel, LocalDate fechaEntrada, LocalDate fechaSalida, Map<Habitacion, Integer> cantidadHabitaciones);
 
     public int confirmarReserva(Reserva reserva, DatosClientes cliente, DatosPago pago);
 

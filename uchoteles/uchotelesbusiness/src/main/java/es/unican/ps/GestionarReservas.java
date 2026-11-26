@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -20,6 +21,7 @@ import es.unican.ps.domain.Hotel;
 import es.unican.ps.domain.Reserva;
 import es.unican.ps.domain.ReservaTipoHabitacion;
 import es.unican.ps.domain.TipoHabitacion;
+import es.unican.ps.exceptions.HabitacionDeTipoXNoDisponible;
 import es.unican.ps.exceptions.ReservaNoAccesible;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
@@ -71,13 +73,12 @@ public class GestionarReservas implements IGestionarReservasLocal, IInformacionR
 // Precondicion: fechaEntrada.isBefore(fechaSalida)
 // Se llama desde dentro de buscar hotel asi que nombreHotel siempre va a existir
 @Override
-public List<Habitacion> consultarDisponibilidad(String nombreHotel, LocalDate fechaEntrada, LocalDate fechaSalida) {
+public Map<Habitacion, Integer> consultarDisponibilidad(String nombreHotel, LocalDate fechaEntrada, LocalDate fechaSalida) {
 
     Hotel hotel = hotelDAO.hotelPorNombre(nombreHotel);
-
-
     Map<TipoHabitacion, Habitacion> habitaciones = hotel.getHabitaciones();
-    boolean hayAlgunaDisponible = false;
+
+    Map<Habitacion, Integer> habitacionDisponibilidad = new HashMap<>();
 
     for (Habitacion hab : habitaciones.values()) {
         int ocupadas = 0;
@@ -95,24 +96,17 @@ public List<Habitacion> consultarDisponibilidad(String nombreHotel, LocalDate fe
         int libres = hab.getDisponibles() - ocupadas;
         
         if (libres > 0) {
-            hayAlgunaDisponible = true;
-        } else libres = 0;
+            habitacionDisponibilidad.put(hab, libres);
+        } else {
+            habitacionDisponibilidad.put(hab, 0);
+        }
 
-        hab.setDisponibles(libres);
+        
     }
 
-    if (!hayAlgunaDisponible) {
-        return null;
-    }
-
-    return new ArrayList<>(habitaciones.values());
+    return habitacionDisponibilidad;
 }
 
-    @Override
-    public Boolean bloquearReserva(Reserva reserva) {
-        reserva.setBloqueada(true);
-        return null != reservaDAO.creaReserva(reserva);
-    }
 
     @Override
     public int confirmarReserva(Reserva reserva, DatosClientes cliente, DatosPago pago) {
@@ -130,6 +124,31 @@ public List<Habitacion> consultarDisponibilidad(String nombreHotel, LocalDate fe
         Reserva reserva = reservaDAO.reserva(idReserva);
         if (ChronoUnit.DAYS.between(LocalDate.now(), reserva.getFechaEntrada()) < 2) return null;
         return reservaDAO.eliminaReserva(idReserva);
+    }
+
+    // Precondicion: nombreHotel != null && fechaEntrada != null && fechaSalida != null
+    // Precondicion: fechaEntrada.isBefore(fechaSalida)
+    // Se llama desde dentro de buscar hotel asi que nombreHotel siempre va a existir
+    //Lanza HabitacionDeTipoXNoDisponible si se piden más habitaciones de las disponibles con tipo igual al tipo de habitacion no disponible
+    @Override
+    public Reserva bloquearReserva(String nombreHotel, LocalDate fechaEntrada, LocalDate fechaSalida,
+            Map<Habitacion, Integer> cantidadHabitaciones) {
+        Reserva reserva = new Reserva();
+        Map<Habitacion, Integer> cantidadHabitacionesAhora = consultarDisponibilidad(nombreHotel, fechaEntrada, fechaSalida);
+        for (Habitacion hab : cantidadHabitaciones.keySet()) {
+            int cantidad = cantidadHabitaciones.get(hab);
+            if (cantidadHabitacionesAhora.get(hab) - cantidad < 0) {
+                throw new HabitacionDeTipoXNoDisponible(hab.getTipo());
+            }
+            ReservaTipoHabitacion lineaReserva = new ReservaTipoHabitacion(cantidad, hab.getPrecioPorNoche(), hab);
+            reserva.getLineasReservas().add(lineaReserva);
+        }
+        reserva.setBloqueada(true);
+        reserva.setFechaEntrada(fechaEntrada);
+        reserva.setFechaSalida(fechaSalida);
+        reservaDAO.creaReserva(reserva);
+        hotelDAO.hotelPorNombre(nombreHotel).getReservas().add(reserva);
+        return reserva;
     }
 
 }
