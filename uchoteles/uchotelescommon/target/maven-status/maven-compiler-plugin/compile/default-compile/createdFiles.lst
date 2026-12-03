@@ -1,3 +1,4 @@
+es\unican\ps\exceptions\HabitacionDeTipoXNoDisponible.class
 es\unican\ps\dao\IHotelDAO.class
 es\unican\ps\domain\Habitacion.class
 es\unican\ps\domain\DatosClientes.class

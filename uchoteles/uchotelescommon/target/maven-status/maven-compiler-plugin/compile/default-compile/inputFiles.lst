@@ -22,4 +22,5 @@ C:\Users\Natha\Unican\ProcesosSoftware\P3\Practica3-UC-Hoteles\uchoteles\uchotel
 C:\Users\Natha\Unican\ProcesosSoftware\P3\Practica3-UC-Hoteles\uchoteles\uchotelescommon\src\main\java\es\unican\ps\domain\ReservaTipoHabitacion.java
 C:\Users\Natha\Unican\ProcesosSoftware\P3\Practica3-UC-Hoteles\uchoteles\uchotelescommon\src\main\java\es\unican\ps\domain\TipoHabitacion.java
 C:\Users\Natha\Unican\ProcesosSoftware\P3\Practica3-UC-Hoteles\uchoteles\uchotelescommon\src\main\java\es\unican\ps\domain\TipoTarjeta.java
+C:\Users\Natha\Unican\ProcesosSoftware\P3\Practica3-UC-Hoteles\uchoteles\uchotelescommon\src\main\java\es\unican\ps\exceptions\HabitacionDeTipoXNoDisponible.java
 C:\Users\Natha\Unican\ProcesosSoftware\P3\Practica3-UC-Hoteles\uchoteles\uchotelescommon\src\main\java\es\unican\ps\exceptions\ReservaNoAccesible.java

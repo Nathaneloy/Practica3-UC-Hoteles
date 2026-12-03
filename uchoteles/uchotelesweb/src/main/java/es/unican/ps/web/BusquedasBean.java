@@ -1,4 +1,4 @@
-package es.unican.ps.ve.web;
+package es.unican.ps.web;
 
 import jakarta.annotation.Resource;
 import jakarta.ejb.EJB;
@@ -10,11 +10,15 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-import es.unican.ps.ve.businessLayer.*;
-import es.unican.ps.ve.entities.Artista;
-import es.unican.ps.ve.entities.Pelicula;
+import es.unican.ps.business.IGestionarReservas;
+import es.unican.ps.business.IInformacionReservas;
+import es.unican.ps.domain.*;
 
 
 @SuppressWarnings("serial")
@@ -23,48 +27,56 @@ import es.unican.ps.ve.entities.Pelicula;
 public class BusquedasBean implements Serializable {
 	
 	@EJB
-	private IConsultasPeliculasLocal ve;
+	private IInformacionReservas iReservas;
 	
 	@Getter @Setter
 	private String nombre;
+
 	@Getter @Setter
-	private Pelicula pelicula;
+	private String localidad;
+
 	@Getter @Setter
-	private Artista artista;
+	private Map<Habitacion, Integer> habitacionesAReservar = new HashMap<>();
+
+	@Getter @Setter
+	private List<Hotel> hoteles;
+
 	@Getter @Setter
 	private boolean noEncontrado = false;
+
 	
 	public BusquedasBean() {
 		System.out.println("BusquedasBean creado");
 	}
 
-	public String doBuscaActor() {
-		List<Artista> artistas =ve.artista(nombre);
-		if (artistas.size()>0) {
-			// REstriccion de esta version, suponemos que solo hay un artista
-			artista = artistas.get(0);
-			return "artista.xhtml";
+
+	public String doBuscarPorNombre() {
+		Hotel h = iReservas.buscarHotelPorNombre(nombre);
+		if (h != null) {
+			hoteles = new ArrayList<>();
+			hoteles.add(h);
+			return "hoteles.xhtml";
 		} else {
 			noEncontrado=true;
-			return "ve.xhtml";
+			return "vistaBuscarHoteles.xhtml";
 		}
 	}
-	
-	public String doBuscaPelicula() {
-		List<Pelicula> peliculas =ve.pelicula(nombre);
-		if (peliculas.size()>0) {
-			/// Restriccion de esta version, suponemos que solo hay una pelicula
-			pelicula = peliculas.get(0);
-			return "pelicula.xhtml";
+
+	public String doBuscarPorLocalidad() {
+		hoteles = iReservas.buscarHotelPorLocalidad(localidad);
+		if (!hoteles.isEmpty()) {
+			return "hoteles.xhtml";
 		} else {
 			noEncontrado=true;
-			return "ve.xhtml";
+			return "vistaBuscarHoteles.xhtml";
 		}
 	}
 
 	public String doCerrarError() {
 		noEncontrado=false;
-		return "ve.xhtml";
+		return "vistaBuscarHoteles.xhtml";
 	}
+
+
 
 }

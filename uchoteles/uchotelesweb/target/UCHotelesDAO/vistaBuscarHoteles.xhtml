@@ -7,30 +7,33 @@ xmlns:f="http://xmlns.jcp.org/jsf/core"
 
 <h:head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-	<title>Version Española</title>
+	<title>UC Hoteles</title>
 </h:head>
 
 <h:body>
-	<h1>Version Española</h1>
+	<h1>UC Hoteles</h1><img src="https://moodle.unican.es/pluginfile.php/1/core_admin/logocompact/300x300/1796166004/UC_LogotipoVReducida-1_verde.png" class="logo me-1" alt="UniCanLogo">
 	<h:form>
 		<h:panelGrid columns="2">
-			<h:outputLabel value="Nombre / Título a buscar" />
+			<h:outputLabel value="Nombre del hotel a buscar" />
 			<h:inputText value="#{busquedasBean.nombre}" />
-			<h:commandButton value="Ver datos artista" action="#{busquedasBean.doBuscaActor}" />
-			<h:commandButton value="Ver datos película" action="#{busquedasBean.doBuscaPelicula}" />
+			<h:outputLabel value="Localidad del hotel a buscar" />
+			<h:inputText value="#{busquedasBean.localidad}" />
+			<h:commandButton value="Buscar por nombre" action="#{busquedasBean.doBuscarPorNombre}" />
+			<h:commandButton value="Buscar por localidad" action="#{busquedasBean.doBuscarPorLocalidad}" />
 		</h:panelGrid>
 
-		<h:button value="Login" outcome="usuarios/usuarioRegistrado.xhtml" />
+		<h:link value="Return to main page" outcome="index.xhtml"/>
 
 		<!-- Mensaje de error -->
 		<h:panelGroup rendered="#{busquedasBean.noEncontrado}">
+			
 			<!-- Fondo que bloquea la página -->
 			<div style="position: fixed;
         				top: 0;
         				left: 0;
         				width: 100%;
 				        height: 100%;
-        				background-color: rgba(0,0,0,0.5);
+        				background-color: rgba(0, 175, 191, 0.5);
         				z-index: 1000;">
 			</div>
 			<!-- Ventana de error -->

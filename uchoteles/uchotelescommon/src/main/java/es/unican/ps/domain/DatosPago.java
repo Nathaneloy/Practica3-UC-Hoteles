@@ -33,8 +33,7 @@ public class DatosPago implements Serializable {
 
     
 
-    public DatosPago(int id, String numTarjeta, char[] cvc, int mesCaducidad, int anhoCaducidad, TipoTarjeta tipo) {
-        this.id = id;
+    public DatosPago(String numTarjeta, char[] cvc, int mesCaducidad, int anhoCaducidad, TipoTarjeta tipo) {
         this.numTarjeta = numTarjeta;
         this.cvc = cvc;
         this.mesCaducidad = mesCaducidad;

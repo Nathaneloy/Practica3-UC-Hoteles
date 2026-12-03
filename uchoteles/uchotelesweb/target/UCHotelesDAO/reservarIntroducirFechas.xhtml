@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- <?xml version="1.0" encoding="ISO-8859-1" ?-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Reservar UCHoteles</title>
+</h:head>
+<h:body>
+	<h1>Fechas de la reserva</h1>
+   <h:form>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://xmlns.jcp.org/jsf/passthrough">
+
+<h:form>
+
+    <h:panelGrid columns="2">
+        <h:outputLabel value="Fecha de entrada" />
+        <h:inputText value="#{reservasBean.fechaEntrada}"
+                     required="true"
+                     requiredMessage="La fecha de entrada no puede ser nula"
+                     p:type="date">
+            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+        </h:inputText>
+        <h:outputLabel value="Fecha de salida" />
+        <h:inputText value="#{reservasBean.fechaSalida}"
+                     required="true"
+                     requiredMessage="La fecha de salida no puede ser nula"
+                     p:type="date">
+            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+        </h:inputText>
+        <h:commandButton value="Buscar disponibles"
+                         action="#{reservasBean.doBuscarDisponibles}" />
+    </h:panelGrid>
+</h:form>
+
+		<!-- Mensaje de error -->
+		<h:panelGroup rendered="#{reservasBean.noDisponibilidad}">
+			
+			<!-- Fondo que bloquea la página -->
+			<div style="position: fixed;
+        				top: 0;
+        				left: 0;
+        				width: 100%;
+				        height: 100%;
+        				background-color: rgba(0, 175, 191, 0.5);
+        				z-index: 1000;">
+			</div>
+			<!-- Ventana de error -->
+			<div style="position: fixed;
+        				top: 30%;
+        				left: 50%;
+        				transform: translate(-50%, -50%);
+        				background-color: white;
+        				border: 1px solid #555;
+        				border-radius: 8px;
+        				padding: 25px;
+        				width: 350px;
+        				text-align: center;
+        				z-index: 1001;
+        				box-shadow: 0 0 15px #333;">
+				<h2>Error</h2>
+				<h:outputText value="No se hay disponibilidad" style="color:rgb(30, 0, 255)"/>
+				<br /><br />
+				<h:commandButton value="Cerrar" action="#{reservasBean.doCerrarError}"/>
+			</div>
+		</h:panelGroup>
+</h:body>
+</html>

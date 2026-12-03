@@ -1,4 +1,4 @@
-package es.unican.ps.ve.web;
+package es.unican.ps.web;
 
 import java.io.IOException;
 
